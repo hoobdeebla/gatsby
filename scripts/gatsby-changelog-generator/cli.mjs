@@ -1,9 +1,9 @@
-const yargs = require(`yargs`)
-const {
+import yargs from "yargs"
+import {
   getAllPackageNames,
   regenerateChangelog,
   updateChangelog,
-} = require(`./generate`)
+} from "./generate.mjs"
 
 const _argv = yargs
   .command(

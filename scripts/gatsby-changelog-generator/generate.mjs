@@ -1,11 +1,11 @@
-const fs = require(`fs`)
-const path = require(`path`)
-const execa = require(`execa`)
-const { compare, prerelease, patch, gt, parse, valid } = require(`semver`)
-const gitRawCommits = require(`git-raw-commits`)
-const conventionalCommitsParser = require(`conventional-commits-parser`)
-const dateFormat = require(`dateformat`)
-const { renderHeader, renderVersion } = require(`./render`)
+import fs from "fs"
+import path from "path"
+import { x } from "tinyexec"
+import { compare, prerelease, patch, gt, parse, valid } from "semver"
+import { GitClient } from "@conventional-changelog/git-client"
+import { parseCommitsStream } from "conventional-commits-parser"
+import dateFormat from "dateformat"
+import { renderHeader, renderVersion } from "./render.mjs"
 
 const monorepoRoot = () => process.cwd()
 
@@ -13,7 +13,7 @@ function getDirnameFromPackageName(packageName) {
   return packageNameToDirname.get(packageName)
 }
 
-const changelogRelativePath = packageName =>
+export const changelogRelativePath = packageName =>
   path.join(`packages`, getDirnameFromPackageName(packageName), `CHANGELOG.md`)
 
 const changelogPath = packageName =>
@@ -35,7 +35,7 @@ const packageNameToDirname = new Map()
 
 // Return list of package names (tries name in package.json first and falls back to directory name)
 // Also fills the packageNameToDirname map
-function getAllPackageNames() {
+export function getAllPackageNames() {
   return fs
     .readdirSync(path.join(monorepoRoot(), `packages`), { withFileTypes: true })
     .filter(dirent => dirent.isDirectory())
@@ -64,7 +64,7 @@ function getAllPackageNames() {
 
 async function getAllVersions(pkg) {
   // `git tag -l "${pkg}@*"`
-  const { stdout } = await execa(`git`, [`tag`, `-l`, `${pkg}@*`])
+  const { stdout } = await x(`git`, [`tag`, `-l`, `${pkg}@*`])
   return stdout
     .split(/[\r\n]/)
     .map(tagToVersion)
@@ -72,9 +72,9 @@ async function getAllVersions(pkg) {
 }
 
 async function getTagDate(tag) {
-  let result = await execa(`git`, [`rev-list`, `-n`, `1`, tag])
+  let result = await x(`git`, [`rev-list`, `-n`, `1`, tag])
   const hash = String(result.stdout)
-  result = await execa(`git`, [`log`, `-1`, `--format=%as`, hash])
+  result = await x(`git`, [`log`, `-1`, `--format=%as`, hash])
   return result.stdout
 }
 
@@ -84,9 +84,9 @@ async function getTagDate(tag) {
  */
 async function resolveGatsbyRelease(tag) {
   // git log -1 --format=%H gatsby-source-contentful@4.0.0
-  let result = await execa(`git`, [`rev-list`, `-n`, `1`, tag])
+  let result = await x(`git`, [`rev-list`, `-n`, `1`, tag])
   const hash = String(result.stdout)
-  result = await execa(`git`, [`tag`, `--points-at`, hash])
+  result = await x(`git`, [`tag`, `--points-at`, hash])
   const gatsbyPackageTag = result.stdout
     .split(`\n`)
     .find(tag => tag.split(`@`)[0] === `gatsby`)
@@ -124,14 +124,17 @@ async function buildChangelogEntry(context) {
     format: `%B%n-hash-%n%H%n-gitTags-%n%d%n-committerDate-%n%cs`,
   }
   const gitRawExecOpts = {}
-  const commitsStream = gitRawCommits(gitRawCommitsOpts, gitRawExecOpts)
+  const commitsStream = new GitClient().getRawCommits(
+    gitRawCommitsOpts,
+    gitRawExecOpts
+  )
 
   // See https://github.com/conventional-changelog/conventional-changelog/tree/master/packages/conventional-commits-parser
   const parserOpts = {
     headerPattern: /^\s*(\w*)(?:\(([\w$.\-* ,]*)\))?: (.*)$/,
     headerCorrespondence: [`type`, `scope`, `subject`],
   }
-  const stream = commitsStream.pipe(conventionalCommitsParser(parserOpts))
+  const stream = commitsStream.pipe(parseCommitsStream(parserOpts))
 
   const commitGroups = new Map([
     [`feat`, []],
@@ -244,7 +247,7 @@ async function generateChangelog(packageName, fromVersion = null) {
  * Relies on presence of `<a name="before-release-process"></a>\n` separator in the CHANGELOG.md
  * document as a demarcation of parts of the document before/after the release process was introduced.
  */
-async function regenerateChangelog(packageName) {
+export async function regenerateChangelog(packageName) {
   const path = changelogPath(packageName)
   const separator = `<a name="before-release-process"></a>`
   const contents = String(fs.readFileSync(path))
@@ -286,7 +289,7 @@ function addChangelogEntries(packageName, entries, contents) {
  * Add new versions to the changelog starting from the most recent version listed there
  * (incremental updates)
  */
-async function updateChangelog(packageName) {
+export async function updateChangelog(packageName) {
   const path = changelogPath(packageName)
   const contents = String(fs.readFileSync(path))
   const match = contents.match(/([0-9]+\.[0-9]+\.[0-9]+)/)
@@ -313,9 +316,9 @@ async function updateChangelog(packageName) {
  * Should be used inside lerna "version" hook (version is changed in package.json but not committed/tagged yet).
  * See https://github.com/lerna/lerna/tree/main/commands/version#lifecycle-scripts
  */
-async function onNewVersion() {
+export async function onNewVersion() {
   // get list of changed files (package.json of published packages are expected to be dirty)
-  const { stdout } = await execa(`git`, [`ls-files`, `-m`])
+  const { stdout } = await x(`git`, [`ls-files`, `-m`])
   const packages = String(stdout).split(`\n`).map(toPackageName).filter(Boolean)
   const gatsbyVersion = packages.includes(`gatsby`)
     ? parse(resolvePackageVersion(`gatsby`))
@@ -357,7 +360,7 @@ async function onNewVersion() {
     }
   }
   if (updatedChangelogs.length) {
-    await execa(`git`, [`add`, ...updatedChangelogs])
+    await x(`git`, [`add`, ...updatedChangelogs])
   }
 
   function toPackageName(path) {
@@ -373,9 +376,3 @@ async function onNewVersion() {
     return JSON.parse(fs.readFileSync(packagePath)).version
   }
 }
-
-exports.getAllPackageNames = getAllPackageNames
-exports.regenerateChangelog = regenerateChangelog
-exports.updateChangelog = updateChangelog
-exports.onNewVersion = onNewVersion
-exports.changelogRelativePath = changelogRelativePath

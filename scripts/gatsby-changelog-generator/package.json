@@ -1,0 +1,16 @@
+{
+  "name": "gatsby-changelog-generator",
+  "version": "1.0.0",
+  "private": "true",
+  "description": "Generates changelogs based on Gatsby Release Process conventions",
+  "main": "cli.js",
+  "dependencies": {
+    "@conventional-changelog/git-client": "^2.7.0",
+    "@octokit/rest": "^20.1.2",
+    "conventional-commits-parser": "^6.4.0",
+    "dateformat": "^5.0.3",
+    "semver": "^7.8.6",
+    "tinyexec": "^1.6.0",
+    "yargs": "^17.7.3"
+  }
+}

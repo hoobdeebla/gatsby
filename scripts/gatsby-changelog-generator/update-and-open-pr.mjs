@@ -1,10 +1,10 @@
-const execa = require(`execa`)
-const { Octokit } = require(`@octokit/rest`)
-const {
+import { x } from "tinyexec"
+import { Octokit } from "@octokit/rest"
+import {
   getAllPackageNames,
   updateChangelog,
   changelogRelativePath,
-} = require(`./generate`)
+} from "./generate.mjs"
 
 if (!process.env.GITHUB_BOT_AUTH_TOKEN) {
   throw new Error(`GITHUB_BOT_AUTH_TOKEN env var not set`)
@@ -15,7 +15,7 @@ async function run() {
   const branch = `changelog-update-${Date.now()}`
 
   const args = [`checkout`, `-b`, branch, `origin/${base}`, `--no-track`]
-  const { stdout } = await execa(`git`, args)
+  const { stdout } = await x(`git`, args)
   console.log(stdout)
 
   const updatedPackages = []
@@ -39,22 +39,22 @@ async function run() {
   const updatedChangelogs = updatedPackages.map(pkg =>
     changelogRelativePath(pkg)
   )
-  await execa(`npx`, [`prettier`, `--write`, `packages/**/CHANGELOG.md`], {
+  await x(`npx`, [`prettier`, `--write`, `packages/**/CHANGELOG.md`], {
     stdio: `inherit`,
   })
-  await execa(`git`, [`add`, ...updatedChangelogs])
-  await execa(`git`, [`commit`, `-m`, commitMessage])
+  await x(`git`, [`add`, ...updatedChangelogs])
+  await x(`git`, [`commit`, `-m`, commitMessage])
   try {
-    await execa(`git`, [
+    await x(`git`, [
       `remote`,
       `set-url`,
       `origin`,
       `https://gatsbybot:${process.env.GITHUB_BOT_AUTH_TOKEN}@github.com/gatsbyjs/gatsby.git`,
     ])
-    await execa(`git`, [`push`, `-u`, `origin`, branch])
+    await x(`git`, [`push`, `-u`, `origin`, branch])
   } finally {
     // Reset the token to not store it on disk
-    await execa(`git`, [
+    await x(`git`, [
       `remote`,
       `set-url`,
       `origin`,

@@ -1,6 +1,6 @@
-const { patch } = require(`semver`)
+import { patch } from "semver"
 
-function renderHeader(packageName) {
+export function renderHeader(packageName) {
   return `
 # Changelog: \`${packageName}\`
 
@@ -14,7 +14,7 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
  * @param {Map<string, Array<Object>>} commitsByType
  * @returns string
  */
-function renderVersion(context, commitsByType) {
+export function renderVersion(context, commitsByType) {
   const { pkg, fromTag, toTag, version, date, gatsbyRelease } = context
   const isPatch = patch(version) !== 0
   const commitGroups = Array.from(commitsByType)
@@ -114,6 +114,3 @@ function commitHash(commit) {
   committerDate: '2021-08-02'
 }
 */
-
-exports.renderVersion = renderVersion
-exports.renderHeader = renderHeader

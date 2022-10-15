@@ -272,7 +272,7 @@
     "watch": "rimraf dist && mkdir dist && npm run build:internal-plugins && npm run build:rawfiles && npm-run-all --npm-path npm -p watch:src watch:page-ssr-lambda",
     "watch:src": "npm run build:src -- --watch",
     "watch:page-ssr-lambda": "npm run build:page-ssr-lambda -- --watch",
-    "version": "node ../../scripts/pin-version.js",
+    "version": "node ../../scripts/js/pin-version.js",
     "typecheck": "tsc --noEmit"
   },
   "types": "index.d.ts",

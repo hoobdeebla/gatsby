@@ -197,7 +197,7 @@
  20K	node_modules/mimic-fn
  20K	node_modules/strip-ansi
  16K	node_modules/parse-filepath
- 13M	node_modules/documentation
+ 14M	node_modules/documentation
 516K	node_modules/tsconfig-paths
  32K	node_modules/apollo-upload-client
 628K	node_modules/got-cjs
@@ -433,7 +433,7 @@
 1.8M	node_modules/@eslint
  40K	node_modules/mdast-util-toc
  24K	node_modules/micromark-factory-label
-496K	node_modules/jest-cli
+ 56K	node_modules/jest-cli
  20K	node_modules/index-to-position
  44K	node_modules/data-view-byte-offset
  60K	node_modules/write-json-file
@@ -566,7 +566,7 @@
 244K	node_modules/mdast-util-math
  20K	node_modules/execall
  44K	node_modules/just-diff-apply
-140K	node_modules/ignore
+ 68K	node_modules/ignore
  40K	node_modules/file-uri-to-path
  24K	node_modules/postcss-discard-duplicates
  40K	node_modules/normalizeurl
@@ -784,7 +784,7 @@
  24K	node_modules/commondir
 200K	node_modules/unified
  16K	node_modules/mute-stream
-8.8M	node_modules/@typescript-eslint
+8.7M	node_modules/@typescript-eslint
 112K	node_modules/es-to-primitive
  56K	node_modules/utila
  16K	node_modules/konan
@@ -1279,6 +1279,7 @@
 164K	node_modules/ajv-keywords
 104K	node_modules/@open-draft
  32K	node_modules/public-ip
+ 56K	node_modules/@simple-libs
  32K	node_modules/ansi-styles
  20K	node_modules/aggregate-error
  56K	node_modules/is-core-module
@@ -1316,7 +1317,7 @@
  52K	node_modules/conventional-changelog-express
  16K	node_modules/retext-english
 756K	node_modules/renderkid
-232K	node_modules/del
+372K	node_modules/del
  20K	node_modules/defer-to-connect
 624K	node_modules/body-parser
  40K	node_modules/acorn-jsx
@@ -1353,7 +1354,7 @@
  40K	node_modules/cli-width
  20K	node_modules/fast-fifo
  48K	node_modules/esanimate
-196K	node_modules/cpy
+128K	node_modules/cpy
  48K	node_modules/uc.micro
  20K	node_modules/jest-environment-node
 140K	node_modules/clap
@@ -1376,7 +1377,7 @@
  24K	node_modules/remark-frontmatter
 612K	node_modules/cheerio-select
 1.3M	node_modules/graphql-compose
- 12M	node_modules/nx
+ 11M	node_modules/nx
  48K	node_modules/jsprim
 1.4M	node_modules/micromark
 116K	node_modules/jest-util
@@ -1391,7 +1392,7 @@
 156K	node_modules/@iarna
 1.6M	node_modules/@rtsao
  20K	node_modules/utils-merge
-3.2M	node_modules/msw
+2.8M	node_modules/msw
 148K	node_modules/parse-srcset
  80K	node_modules/image-size
 296K	node_modules/postcss-selector-parser
@@ -1421,7 +1422,7 @@
  28K	node_modules/deprecation
 264K	node_modules/style-value-types
 180K	node_modules/history
-3.4M	node_modules/@netlify
+2.9M	node_modules/@netlify
 284K	node_modules/json5
 9.1M	node_modules/css-minimizer-webpack-plugin
 688K	node_modules/tsutils
@@ -1464,7 +1465,7 @@
 936K	node_modules/@webassemblyjs
  28K	node_modules/gunzip-maybe
  12K	node_modules/preval.macro
-216K	node_modules/subfont
+944K	node_modules/subfont
  28K	node_modules/lilconfig
  20K	node_modules/registry-url
  56K	node_modules/pumpify
@@ -1562,7 +1563,7 @@
 228K	node_modules/promise
 876K	node_modules/parse5-htmlparser2-tree-adapter
  24K	node_modules/micromark-extension-mdxjs
-728K	node_modules/yargs
+468K	node_modules/yargs
  16K	node_modules/clone-response
 184K	node_modules/traverse
  17M	node_modules/yurnalist
@@ -1590,7 +1591,7 @@
  16K	node_modules/de-indent
  64K	node_modules/is-regex
  28K	node_modules/vfile-message
-5.1M	node_modules/eslint
+5.0M	node_modules/eslint
  64K	node_modules/glob
  20K	node_modules/map-obj
 1.0M	node_modules/esquery
@@ -1715,7 +1716,7 @@
  84K	node_modules/streamx
  84K	node_modules/picoquery
 388K	node_modules/minipass
-416K	node_modules/markdown-magic
+348K	node_modules/markdown-magic
  40K	node_modules/kebab-case
 316K	node_modules/enquirer
 156K	node_modules/events
@@ -2007,7 +2008,7 @@
  28K	node_modules/auto-bind
  28K	node_modules/copy-anything
  76K	node_modules/human-signals
-108K	node_modules/globby
+ 40K	node_modules/globby
  20K	node_modules/normalize-path
 164K	node_modules/fsevents
  48K	node_modules/byte-size
@@ -2020,7 +2021,7 @@
 200K	node_modules/ws
  24K	node_modules/is-online
  20K	node_modules/npm-bundled
-2.5M	node_modules/rollup-plugin-visualizer
+2.1M	node_modules/rollup-plugin-visualizer
  44K	node_modules/fast-deep-equal
 596K	node_modules/compass-vertical-rhythm
  32K	node_modules/hsla-regex
