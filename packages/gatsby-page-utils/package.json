@@ -26,14 +26,14 @@
   },
   "homepage": "https://github.com/gatsbyjs/gatsby/tree/master/packages/gatsby-page-utils#readme",
   "dependencies": {
-    "@babel/runtime": "^7.20.13",
+    "@babel/runtime": "^7.29.20",
     "chokidar": "^3.6.0",
     "gatsby-core-utils": "^4.16.1",
     "micromatch": "^4.0.5"
   },
   "devDependencies": {
-    "@babel/cli": "^7.20.7",
-    "@babel/core": "^7.20.12",
+    "@babel/cli": "^7.29.20",
+    "@babel/core": "^7.29.21",
     "@types/micromatch": "^4.0.6",
     "babel-preset-gatsby-package": "^3.16.1",
     "cross-env": "^7.0.3",

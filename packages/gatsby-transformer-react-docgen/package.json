@@ -8,15 +8,15 @@
   },
   "dependencies": {
     "@babel/code-frame": "^7.29.20",
-    "@babel/runtime": "^7.20.13",
-    "@babel/types": "^7.20.7",
+    "@babel/runtime": "^7.29.20",
+    "@babel/types": "^7.29.20",
     "ast-types": "^0.14.2",
     "common-tags": "^1.8.2",
     "react-docgen": "^5.4.3"
   },
   "devDependencies": {
-    "@babel/cli": "^7.20.7",
-    "@babel/core": "^7.20.12",
+    "@babel/cli": "^7.29.20",
+    "@babel/core": "^7.29.21",
     "babel-preset-gatsby-package": "^3.16.1",
     "cross-env": "^7.0.3",
     "lodash": "^4.17.21"
