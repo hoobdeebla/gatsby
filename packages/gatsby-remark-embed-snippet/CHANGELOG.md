@@ -3,6 +3,23 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [8.16.2](https://github.com/hoobdeebla/gatsby/compare/gatsby-remark-embed-snippet@8.16.1...gatsby-remark-embed-snippet@8.16.2) (2026-12-24)
+
+
+### Bug Fixes
+
+* reset package versions to last published stable ([#39684](https://github.com/hoobdeebla/gatsby/issues/39684)) ([58851bc](https://github.com/hoobdeebla/gatsby/commit/58851bc7e255e338f583bc631cf53cdb8a428393))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * devDependencies
+    * babel-preset-gatsby-package bumped from ^3.16.1 to ^3.16.2
+  * peerDependencies
+    * gatsby bumped from ^5.0.0-next to ^5.16.3
+    * gatsby-remark-prismjs bumped from ^7.0.0-next to ^7.16.2
+
 ## [8.16.1](https://github.com/gatsbyjs/gatsby/compare/gatsby-remark-embed-snippet@8.16.0...gatsby-remark-embed-snippet@8.16.1) (2026-12-22)
 
 

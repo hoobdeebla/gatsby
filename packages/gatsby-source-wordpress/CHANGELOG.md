@@ -3,6 +3,34 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [7.17.2](https://github.com/hoobdeebla/gatsby/compare/gatsby-source-wordpress@7.17.1...gatsby-source-wordpress@7.17.2) (2026-12-24)
+
+
+### Bug Fixes
+
+* **deps:** update dependency axios to ^1.13.5 ([#39459](https://github.com/hoobdeebla/gatsby/issues/39459)) ([a9aa253](https://github.com/hoobdeebla/gatsby/commit/a9aa253707e707d067c344c9a78dcdfe78174eac))
+* **deps:** update dependency diff to ^5.2.2 ([#39460](https://github.com/hoobdeebla/gatsby/issues/39460)) ([b076bce](https://github.com/hoobdeebla/gatsby/commit/b076bce8aaea075184ae0371b422bcfa13984ec5))
+* reset package versions to last published stable ([#39684](https://github.com/hoobdeebla/gatsby/issues/39684)) ([58851bc](https://github.com/hoobdeebla/gatsby/commit/58851bc7e255e338f583bc631cf53cdb8a428393))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * gatsby-core-utils bumped from ^4.16.1 to ^4.16.2
+    * gatsby-plugin-catch-links bumped from ^5.16.1 to ^5.16.2
+    * gatsby-plugin-utils bumped from ^4.16.1 to ^4.16.2
+    * gatsby-source-filesystem bumped from ^5.16.1 to ^5.16.2
+  * devDependencies
+    * babel-preset-gatsby bumped from ^3.16.1 to ^3.16.2
+    * babel-preset-gatsby-package bumped from ^3.16.1 to ^3.16.2
+    * gatsby-plugin-image bumped from ^3.16.1 to ^3.16.2
+  * peerDependencies
+    * gatsby bumped from ^5.0.0-next to ^5.16.3
+    * gatsby-plugin-image bumped from ^3.0.0-next to ^3.16.2
+    * gatsby-plugin-sharp bumped from ^5.0.0-next to ^5.16.2
+    * gatsby-transformer-sharp bumped from ^5.0.0-next to ^5.16.2
+
 ## [7.17.1](https://github.com/gatsbyjs/gatsby/compare/gatsby-source-wordpress@7.17.0...gatsby-source-wordpress@7.17.1) (2026-12-22)
 
 

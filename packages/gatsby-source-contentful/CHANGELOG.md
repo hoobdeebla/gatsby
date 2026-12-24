@@ -3,6 +3,28 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [8.17.2](https://github.com/hoobdeebla/gatsby/compare/gatsby-source-contentful@8.17.1...gatsby-source-contentful@8.17.2) (2026-12-24)
+
+
+### Bug Fixes
+
+* reset package versions to last published stable ([#39684](https://github.com/hoobdeebla/gatsby/issues/39684)) ([58851bc](https://github.com/hoobdeebla/gatsby/commit/58851bc7e255e338f583bc631cf53cdb8a428393))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * gatsby-core-utils bumped from ^4.16.1 to ^4.16.2
+    * gatsby-plugin-utils bumped from ^4.16.1 to ^4.16.2
+    * gatsby-source-filesystem bumped from ^5.16.1 to ^5.16.2
+  * devDependencies
+    * babel-preset-gatsby-package bumped from ^3.16.1 to ^3.16.2
+  * peerDependencies
+    * gatsby bumped from ^5.0.0-next to ^5.16.3
+    * gatsby-plugin-image bumped from ^3.0.0-next to ^3.16.2
+    * gatsby-plugin-sharp bumped from ^5.0.0-next to ^5.16.2
+
 ## [8.17.1](https://github.com/gatsbyjs/gatsby/compare/gatsby-source-contentful@8.17.0...gatsby-source-contentful@8.17.1) (2026-12-22)
 
 
