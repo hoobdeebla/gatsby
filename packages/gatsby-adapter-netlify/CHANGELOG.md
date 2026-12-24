@@ -3,6 +3,29 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.4.3](https://github.com/hoobdeebla/gatsby/compare/gatsby-adapter-netlify@1.4.2...gatsby-adapter-netlify@1.4.3) (2026-12-24)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @netlify/cache-utils to v6 ([#39442](https://github.com/hoobdeebla/gatsby/issues/39442)) ([ce04ee7](https://github.com/hoobdeebla/gatsby/commit/ce04ee773e12f65a7443db2d2c873e9eac4b32e0))
+* **deps:** update dependency @netlify/config to v24 ([#39443](https://github.com/hoobdeebla/gatsby/issues/39443)) ([0d329a6](https://github.com/hoobdeebla/gatsby/commit/0d329a68986b2589fec514f5301528ccca74a18e))
+* **deps:** update dependency @netlify/functions to v5 ([#39444](https://github.com/hoobdeebla/gatsby/issues/39444)) ([10a78f7](https://github.com/hoobdeebla/gatsby/commit/10a78f7ce45ec17cc939c10ecc457de65b1e3efe))
+* **gatsby-adapter-netlify:** downgrade @netlify/cache-utils to v5 to fix builds without a cache ([#39738](https://github.com/hoobdeebla/gatsby/issues/39738)) ([6f52ce5](https://github.com/hoobdeebla/gatsby/commit/6f52ce5fc2aad720473a8950da6f501ade0c2e59))
+* reset package versions to last published stable ([#39684](https://github.com/hoobdeebla/gatsby/issues/39684)) ([58851bc](https://github.com/hoobdeebla/gatsby/commit/58851bc7e255e338f583bc631cf53cdb8a428393))
+* ssr/dsg compatibility for node@24 lambda ([#39653](https://github.com/hoobdeebla/gatsby/issues/39653)) ([08150f2](https://github.com/hoobdeebla/gatsby/commit/08150f2a6be1082005621a486232926dd1cdf36a))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * gatsby-core-utils bumped from ^4.16.1 to ^4.16.2
+  * devDependencies
+    * babel-preset-gatsby-package bumped from ^3.16.1 to ^3.16.2
+  * peerDependencies
+    * gatsby bumped from ^5.10.0-alpha to ^5.16.3
+
 ## [1.4.2](https://github.com/gatsbyjs/gatsby/compare/gatsby-adapter-netlify@1.4.1...gatsby-adapter-netlify@1.4.2) (2026-12-24)
 
 
