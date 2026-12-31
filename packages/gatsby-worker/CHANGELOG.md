@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.16.3](https://github.com/hoobdeebla/gatsby/compare/gatsby-worker@2.16.2...gatsby-worker@2.16.3) (2026-12-31)
+
+
+### Bug Fixes
+
+* **gatsby-worker:** don't crash when a worker exits before getting its task ([#39747](https://github.com/hoobdeebla/gatsby/issues/39747)) ([c07af4e](https://github.com/hoobdeebla/gatsby/commit/c07af4eb4678fa8314acb21ad31f0518e35ec4ea))
+* reset package versions to last published stable ([#39684](https://github.com/hoobdeebla/gatsby/issues/39684)) ([58851bc](https://github.com/hoobdeebla/gatsby/commit/58851bc7e255e338f583bc631cf53cdb8a428393))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * devDependencies
+    * babel-preset-gatsby-package bumped from ^3.16.1 to ^3.16.2
+
 ## [2.16.2](https://github.com/gatsbyjs/gatsby/compare/gatsby-worker@2.16.1...gatsby-worker@2.16.2) (2026-12-30)
 
 
